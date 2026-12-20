@@ -1,0 +1,14 @@
+# Keep local reports and development files out of the preview.
+*.json
+*.csv
+*.log
+*.apk
+*.ipa
+*.zip
+.env*
+*.keystore
+*.jks
+*.pem
+*.p12
+.DS_Store
+Thumbs.db
