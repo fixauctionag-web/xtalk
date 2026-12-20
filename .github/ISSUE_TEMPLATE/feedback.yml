@@ -1,0 +1,44 @@
+name: Phrase or interface feedback
+description: Report a translation or display problem using a built-in example.
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Please use only the built-in examples.
+        Leave out personal details, private messages and rating files.
+  - type: dropdown
+    id: area
+    attributes:
+      label: What did you try?
+      options:
+        - Phrase or caption
+        - Sample chat
+        - Emoji search
+        - Interface or accessibility
+        - Task wording
+    validations:
+      required: true
+  - type: input
+    id: pair
+    attributes:
+      label: Language pair and interface language
+      placeholder: German to English, French interface
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Which built-in example or button was confusing?
+      placeholder: In the coffee example, the time changed in the fourth message.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would make it clearer?
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device type, if relevant
+      placeholder: Safari on a phone
