@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>XTalk</title>
+<meta name="referrer" content="no-referrer"><style>*{box-sizing:border-box}
+:root{--ink:#153b32;--muted:#44645c;--green:#06594c;--dark:#103e36;--lime:#d1f1a9;--linen:#f4f6ef;--orange:#f5a360;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;background:var(--linen)}
+body{margin:0}main{width:min(96vw,calc(177.77vh - 245px),1440px);min-width:min(720px,96vw);margin:auto}
+button,a,select{font:inherit;font-weight:600;color:inherit;line-height:1.2;border:0;text-decoration:none;background:transparent;cursor:pointer;border-radius:.62rem;display:inline-flex;align-items:center;justify-content:center;padding:.64em .96em}button:hover:enabled,a:hover{background:#deeadb}button[aria-pressed=true],#forward{background:var(--green);color:white}button:disabled{cursor:default;opacity:.45}:focus-visible{outline:3px solid #e98c43;outline-offset:3px}
+header,footer,header strong,nav,#langs,.pair,.meter{display:flex;gap:.4rem;align-items:center}
+header,footer{min-height:4.2rem;justify-content:space-between}header strong{font-size:1.42rem;letter-spacing:-.05em}header strong svg{width:1.68em;height:auto}nav,#langs{gap:.2rem}#langs button{font-size:.88rem}#print{margin-left:.5rem;border:1px solid #c6d3c6}
+#deck{container-type:inline-size}
+section{display:flex;flex-direction:column;justify-content:space-between;gap:1.6cqw;padding:4.55cqw 5.7cqw;aspect-ratio:16/9;width:100%;border-radius:1.6cqw;background:white;overflow:auto}section[hidden]{display:none}.dark{background:var(--dark);color:white}.green{background:var(--lime)}
+h1,h2,p{margin:0}h1,h2{line-height:1.08;letter-spacing:-.04em;text-wrap:balance}h1{font-size:11.7cqw}h2{font-size:4.15cqw}
+p{font-size:2cqw;line-height:1.34;text-wrap:pretty}p.lead{font-size:2.53cqw;line-height:1.28;letter-spacing:-.022em}
+p.minor,.small,.turn small,.translation span,.control label{font-size:1.59cqw;line-height:1.39;color:var(--muted)}.small,.control label{font-weight:600}.dark .minor{color:#e0ebe2}.dark .small{color:var(--lime)}.green .small,.green .control label{color:var(--green)}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:5.7cqw;align-items:center}.stack{display:grid;gap:2.1cqw}strong{font-weight:650}
+.cover .columns{grid-template-columns:1.3fr .7fr}.cover h1{color:var(--lime)}.hero{width:100%;height:auto;display:block}.goal{display:flex;align-items:baseline;gap:1.5cqw}.goal p{font-size:1.95cqw}
+.story{grid-template-columns: .88fr 1.12fr}.turn{display:grid;grid-template-columns:3.6cqw 1fr;gap:.9cqw;align-items:start;border-top:1px solid #d1ded6;padding-block:1cqw}.turn:last-child{padding-bottom:0}.turn b{font-size:1.82cqw;line-height:1.26;font-weight:620}.turn small{display:block;line-height:1.32;margin-top:.29cqw}.sign{font-size:2.45cqw}.control{display:flex;gap:.7cqw;align-items:center;flex-wrap:wrap}
+select{max-width:100%;border:1px solid #7a9a86;padding:.42em .65em;font-size:1.48cqw;display:inline-block;background:#ffffffc4;color:var(--ink)}
+.choices{display:grid;gap:.36cqw}.choices button{text-align:left;justify-content:start;font-size:2.08cqw;padding:.74cqw 1.25cqw;border-bottom:1px solid #91b679;gap:1.7cqw;border-radius:.82cqw}.choices span{font-size:1.25cqw;font-weight:500}.choices button[aria-pressed=true]{background:var(--dark);color:var(--lime)}.choices button:not([aria-pressed=true]):hover{background:#c3e598}
+.answer{display:flex;align-items:center;gap:1.6cqw;min-height:4cqw}.answer p{font-size:2.02cqw;font-weight:600;overflow-wrap:anywhere}
+.foot{padding-top:1.25cqw;border-top:1px solid #aac9a5}.green .minor{color:#355140}.sample .sign{font-size:7cqw;line-height:1.12}.example{display:grid;gap:1.2cqw}.sample .columns{grid-template-columns:1fr 1fr}.question{font-size:3.05cqw;line-height:1.18;letter-spacing:-.03em}
+.policy .columns{grid-template-columns:.7fr 1.3fr}.age{font-weight:730;letter-spacing:-.05em;color:var(--lime);font-size:12cqw}.policy .foot{border-color:#729988}
+.finish .columns{grid-template-columns:1fr .88fr}.examples{list-style:none;margin:0;padding:0;font-size:2.2cqw;line-height:1.2;font-weight:600;letter-spacing:-.025em}
+.examples li{display:flex;align-items:center;gap:1.4cqw;border-top:1px solid #a0c785;padding:1.22cqw 0}.examples span{font-size:2.45cqw}
+.open{align-self:flex-start;border-radius:.9cqw;background:var(--dark);color:#fff;font-size:1.91cqw;padding:.85em 1.65em}.open:hover{background:var(--green)}.end{display:flex;align-items:center;justify-content:space-between;gap:4cqw}.end p{max-width:58%}
+.meter{gap:.4rem}.meter button{padding:0;width:2.3rem;height:2rem}.meter button::after{content:"";width:100%;height:4px;background:#b7ccbf;border-radius:4px}.meter button[aria-current=true]::after{background:var(--green)}#pos{font-size:.94rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media screen and (max-width:765px) and (orientation:portrait),screen and (max-width:535px){
+main{width:95vw;min-width:0}header,footer{font-size:.85rem;min-height:3.65rem;gap:.1rem}header strong{gap:.18rem;font-size:1.15rem}#langs button{font-size:.8rem;padding:.45rem}#print{font-size:.79rem;margin:0;padding:.45rem}section{aspect-ratio:auto;min-height:calc(100svh - 7.55rem);padding:6.2cqw 5.5cqw;gap:5cqw;border-radius:3cqw}h1{font-size:20cqw}h2{font-size:7.4cqw}
+p{font-size:4.3cqw}p.lead{font-size:5.18cqw}.small,p.minor,.turn small,.control label,.answer p,.goal p{font-size:3.93cqw}
+.columns,.cover .columns,.story,.sample .columns,.policy .columns,.finish .columns{grid-template-columns:1fr;gap:4.8cqw}.hero{width:37cqw;grid-row:1}.stack,.example{gap:3cqw}.goal,.end,.answer{flex-direction:column;align-items:flex-start;gap:2cqw}.meter{display:none}.end p{max-width:none}.open{font-size:4.74cqw;border-radius:2cqw}.examples{font-size:4.75cqw}.examples li{padding-block:2.6cqw;gap:2cqw}.examples span,.turn .sign{font-size:5.2cqw}.turn{grid-template-columns:7cqw 1fr;gap:1.4cqw;padding-block:2.35cqw}.turn b,.choices button{font-size:4.5cqw}.turn small{margin-top:.9cqw}.choices button{padding:2.6cqw;gap:3.6cqw}.choices span{font-size:3.2cqw}.answer p{font-size:5.15cqw;min-height:6cqw}.foot{padding-top:3cqw}.question{font-size:6cqw}.sample .sign{font-size:12cqw}.age{font-size:20cqw}select{font-size:4.2cqw}.control{gap:2.1cqw}
+}
+@media screen and (max-width:355px){header strong svg{display:none}#langs button{padding:.36rem}}
+@page{size:320mm 180mm;margin:0}@media print{
+html,body,main,#deck{width:320mm;margin:0;padding:0}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}header,footer{display:none}
+section,section[hidden]{display:flex;width:320mm;height:180mm;border-radius:0;break-after:page;break-inside:avoid;overflow:visible}
+section:last-child{break-after:auto}select{appearance:none;background:none;border:0;padding:0;color:var(--ink)}.choices button{cursor:default}.hero{width:100%}
+}
+
+.cover{background:#eef3e9}.cover h1{color:var(--green)}.cover .goal,.cover .small{color:var(--green)}
+
+</style></head><body><main>
+<header><strong><svg id="emblem" viewBox="0 0 48 48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#06594C" d="M4 16Q4 5 16 5H31Q42 5 42 16V29Q42 39 31 39H20L9 45V37Q4 34 4 28Z"/><path d="M16 15L30 29M30 15L16 29" fill="none" stroke="#D1F1A9" stroke-width="4.6" stroke-linecap="round"/><circle cx="39" cy="8" r="6.2" fill="#F5A360" stroke="#F4F6EF" stroke-width="2.4"/></svg>XTalk</strong><nav><div id="langs"><button lang="ru">RU</button><button lang="de">DE</button><button lang="en">EN</button></div><button id="print"></button></nav></header>
+<div id="deck" aria-live="polite"></div>
+<footer><div class="pair"><button id="back"></button><span id="pos"></span></div><div class="meter" id="meter"></div><button id="forward"></button></footer>
+</main><script>'use strict';
+const library={"strings":{"ru":{"back":"Назад","next":"Дальше","print":"Печать","reset":"Сначала","open":"Открыть XTalk","goto":"Слайд","language":"Язык перевода","nav":"Язык презентации","slides":"Слайды","pilot":"Приглашение к тестированию","sub":"Бесплатный разговорник на 11 языках для двоих на одном устройстве","goal":"Наша цель","motto":"Универсальный язык для людей и ИИ","title2":"Во сколько встречаемся?","intro2":"Представьте, что вы договорились выпить кофе у вокзала. Время встречи изменилось.","step2":"Выберите язык перевода. Сможет ли собеседник назвать новое время?","limit2":"XTalk переводит 112 готовых фраз. Другой текст остаётся на языке оригинала.","title3":"Что значит 👍 в ответ на приглашение?","intro3":"Один человек ждёт встречи в 15:30. Другой лишь хотел сказать, что прочитал сообщение.","step3":"Выберите подпись и сравните, как меняется смысл ответа.","stat3":"В поиске доступны 3 944 эмодзи с учётом вариантов. Смысл выбираете вы.","title4":"Когда лучше переспросить?","intro4":"Иногда от короткого ответа зависит, что мы сделаем дальше.","example4":"Один из 30 диалогов","ask4":"Вы бы отправили фото или сначала уточнили ответ?","step4":"В разделе «Оценить фразы» выберите, как вы поняли ответ. Любое задание можно пропустить.","why4":"Мы хотим найти фразы, которые люди понимают по-разному.","title5":"Чем вы делитесь","intro5":"Участвовать в оценке фраз можно добровольно с 18 лет.","detail5":"Отчёт содержит номера заданий, язык, выбранные ответы и случайный код. Личная переписка в него не входит.","step5":"Проверьте отчёт перед скачиванием. Вы сами решаете, передавать ли файл организатору.","limit5":"Ваше согласие касается только анализа оценок. Мы не используем их для обучения моделей.","title6":"Попробуйте XTalk вдвоём","intro6":"Выберите два языка и откройте раздел «Примеры диалогов». В нём три истории.","step6":"Затем составьте свой диалог из готовых фраз. Передавайте устройство друг другу по очереди.","close6":"Сравните, где вам помог эмодзи, а где понадобились слова."},"de":{"back":"Zurück","next":"Weiter","print":"Drucken","reset":"Zum Anfang","open":"XTalk öffnen","goto":"Folie","language":"Zielsprache","nav":"Sprache der Präsentation","slides":"Folien","pilot":"Einladung zum Test","sub":"Ein kostenloser Sprachführer in 11 Sprachen für zwei Personen an einem Gerät","goal":"Unser Ziel","motto":"Eine gemeinsame Sprache für Menschen und KI","title2":"Wann treffen wir uns?","intro2":"Ihr wollt euch im Café beim Bahnhof treffen. Jetzt ändert sich die Uhrzeit.","step2":"Wähle eine Zielsprache. Welche Uhrzeit hat die andere Person verstanden?","limit2":"XTalk übersetzt 112 vorgegebene Sätze. Andere Texte bleiben in der Originalsprache.","title3":"Was bedeutet 👍 nach einer Einladung?","intro3":"Eine Person rechnet mit dem Treffen um 15.30 Uhr. Die andere wollte nur sagen, dass sie die Nachricht gelesen hat.","step3":"Wähle einen Text aus. Wie verändert er die Bedeutung der Antwort?","stat3":"Die Suche umfasst 3 944 Emojis einschliesslich Varianten. Du wählst die Bedeutung.","title4":"Wann lohnt sich eine Rückfrage?","intro4":"Manchmal entscheidet eine kurze Antwort darüber, was wir als Nächstes tun.","example4":"Einer von 30 Dialogen","ask4":"Würdest du das Foto verschicken oder erst nachfragen?","step4":"Wähle unter «Sätze bewerten», wie du die Antwort verstehst. Du kannst jede Aufgabe überspringen.","why4":"Wir möchten herausfinden, welche Sätze Menschen unterschiedlich verstehen.","title5":"Welche Daten teilst du?","intro5":"Die Bewertung ist freiwillig. Du kannst ab 18 Jahren teilnehmen.","detail5":"Der Bericht enthält Aufgabennummern, Sprache, Antworten und einen Zufallscode. Dein Gespräch erscheint darin nicht.","step5":"Prüfe den Bericht vor dem Download. Du entscheidest selbst, ob du die Datei an das Testteam weitergibst.","limit5":"Wir werten die Antworten nur für diesen Test aus. Wir trainieren damit keine Modelle.","title6":"Probiert XTalk zu zweit aus","intro6":"Wählt zwei Sprachen und eine der drei Geschichten unter «Beispieldialoge».","step6":"Führt danach ein eigenes Gespräch mit den vorgegebenen Sätzen. Gebt das Gerät abwechselnd weiter.","close6":"Besprecht, wann ein Emoji geholfen hat und wann ihr Worte gebraucht habt."},"en":{"back":"Back","next":"Next","print":"Print","reset":"Start over","open":"Open XTalk","goto":"Slide","language":"Translation language","nav":"Presentation language","slides":"Slides","pilot":"Invitation to the pilot","sub":"A free phrasebook in 11 languages for two people sharing one device","goal":"Our goal","motto":"A Universal Language for Humans and AI","title2":"What time are we meeting?","intro2":"You’ve planned to meet for coffee by the station. Now the time has changed.","step2":"Choose a language for the translation. What time does the other person expect to meet?","limit2":"XTalk translates 112 preset phrases. Other text stays in its original language.","title3":"What does 👍 mean after an invitation?","intro3":"One person expects to meet at 3:30. The other just meant “I saw your message.”","step3":"Pick a caption. How does it change the meaning of the reply?","stat3":"You can search 3,944 emoji, including variants. You choose what you mean.","title4":"When would you ask again?","intro4":"A short reply can change what we do next.","example4":"One of 30 dialogues","ask4":"Would you share the photo or ask for clarification first?","step4":"In “Rate phrases”, choose how you interpret the reply. You can skip any task.","why4":"We want to find the phrases that people understand differently.","title5":"What do you share?","intro5":"Rating phrases is optional and open to adults aged 18 or over.","detail5":"The report contains task numbers, language, your choices and a random code. It excludes your chat messages.","step5":"Review the report before downloading it. You decide whether to share the file with the organiser.","limit5":"We use ratings for analysis only. We do not train models on them.","title6":"Try XTalk with a partner","intro6":"Choose two languages and one of the three stories in “Sample chats”.","step6":"Then use the preset phrases to have your own conversation. Take turns passing the device back and forth.","close6":"Compare where an emoji helped and where you needed words."}},"names":{"ru":"Русский","de":"Deutsch","en":"English","it":"Italiano","fr":"Français","uk":"Українська","zh":"简体中文","ko":"한국어","ja":"日本語","th":"ไทย","es":"Español"},"phrases":[{"ru":"Я понял.","de":"Verstanden.","en":"Understood.","it":"Ho capito.","fr":"J’ai compris.","uk":"Я зрозумів.","zh":"我明白了。","ko":"무슨 말인지 알겠어요.","ja":"わかりました。","th":"เข้าใจแล้ว","es":"Entendido.","icon":"👍"},{"ru":"Я согласен.","de":"Ich bin einverstanden.","en":"I agree.","it":"Sono d’accordo.","fr":"Je suis d’accord.","uk":"Я згоден.","zh":"我同意。","ko":"동의해요.","ja":"賛成です。","th":"เห็นด้วย","es":"Estoy de acuerdo.","icon":"👍"},{"ru":"Мне нравится.","de":"Das gefällt mir.","en":"I like it.","it":"Mi piace.","fr":"Ça me plaît.","uk":"Мені подобається.","zh":"我喜欢。","ko":"마음에 들어요.","ja":"気に入りました。","th":"ชอบนะ","es":"Me gusta.","icon":"👍"},{"ru":"Хорошо.","de":"Okay.","en":"Okay.","it":"Va bene.","fr":"Ça marche.","uk":"Гаразд.","zh":"好的。","ko":"좋아요.","ja":"いいですよ。","th":"โอเค","es":"Está bien.","icon":"👍"},{"ru":"Встретимся в 15:00?","de":"Treffen wir uns um 15:00 Uhr?","en":"Shall we meet at 15:00?","it":"Ci vediamo alle 15:00?","fr":"On se retrouve à 15:00 ?","uk":"Зустрінемося о 15:00?","zh":"我们15:00见面好吗？","ko":"15:00에 만날까요?","ja":"15:00に会いませんか？","th":"เจอกันตอน 15:00 น. ไหม?","es":"¿Nos vemos a las 15:00?","icon":"🕒"},{"ru":"Я ошибся. В 15:30, а не в 15:00.","de":"Ich habe mich geirrt. Um 15:30 Uhr, nicht um 15:00 Uhr.","en":"My mistake. It’s at 15:30, not 15:00.","it":"Mi sono sbagliato. Alle 15:30, non alle 15:00.","fr":"Je me suis trompé. C’est à 15:30, pas à 15:00.","uk":"Я помилився. О 15:30, а не о 15:00.","zh":"我弄错了。是15:30，不是15:00。","ko":"제가 잘못 말했어요. 15:00 말고 15:30이에요.","ja":"私の間違いです。15:30です。15:00ではありません。","th":"บอกเวลาผิดไป เป็น 15:30 น. ไม่ใช่ 15:00 น.","es":"Me equivoqué. Es a las 15:30, no a las 15:00.","icon":"✏️"},{"ru":"В 15:30 мне удобно.","de":"Um 15:30 Uhr passt es mir.","en":"15:30 works for me.","it":"Per me va bene alle 15:30.","fr":"15:30, ça me va.","uk":"О 15:30 мені зручно.","zh":"我15:30方便。","ko":"저는 15:30이 편해요.","ja":"15:30なら大丈夫です。","th":"สะดวกตอน 15:30 น. นะ","es":"A las 15:30 me viene bien.","icon":"🕞"}],"stories":[{"glyph":"☕","ru":"Встреча за кофе","de":"Treffen im Café","en":"Meeting for coffee"},{"glyph":"🚆","ru":"На вокзале","de":"Am Bahnhof","en":"At the station"},{"glyph":"📎","ru":"Вложение","de":"Anhang","en":"Attachment"}],"tasks":{"ru":["Можно отправить всем это фото?","👍"],"de":["Darf ich dieses Foto an alle schicken?","👍"],"en":["Can I send this photo to everyone?","👍"]}};
+const {strings,names,phrases,stories,tasks}=library;
+const E=id=>document.getElementById(id);
+const languageKeys=['ru','de','en'];
+const likely=(navigator.language||'en').slice(0,2).toLowerCase();
+let language=languageKeys.includes(likely)?likely:'en',page=0,choice=0,translation=language==='de'?'en':'de';
+const esc=s=>s.replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+function show(n){
+ page=Math.max(0,Math.min(5,n));
+ const words=strings[language];
+ Array.from(E('deck').children).forEach((el,i)=>el.hidden=i!==page);
+ Array.from(E('meter').children).forEach((el,i)=>el.setAttribute('aria-current',String(i===page)));
+ E('back').disabled=!page;
+ E('forward').textContent=page===5?words.reset:words.next;
+ E('pos').textContent=(page+1)+' / 6';
+ document.title='XTalk ('+(page+1)+'/6) '+(page===0?words.pilot:E('deck').children[page].querySelector('h2').textContent);
+}
+function choose(i){
+ choice=i;
+ Array.from(E('picks').children).forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
+ E('answer').lang=translation;
+ E('answer').textContent=phrases[i][translation]
+}
+function translate(l){
+ translation=l;
+ for(let i=4;i<7;i++){
+   const el=E('p'+i);el.lang=l;el.textContent=phrases[i][l]
+ }
+ for(const el of document.querySelectorAll('select'))for(const opt of el.children)opt.selected=opt.value===translation;
+ choose(choice)
+}
+function render(l){
+ language=l;document.documentElement.lang=l;
+ if(l===translation)translation=l==='en'?'de':'en';
+ const w=strings[l],t=k=>esc(w[k]),p=(k,c='')=>'<p class="'+c+'">'+t(k)+'</p>';
+ const h=k=>'<h2>'+t(k)+'</h2>';
+ const cols=(a,b,c='')=>'<div class="columns '+c+'"><div class="stack">'+a+'</div><div class="stack">'+b+'</div></div>';
+ const slide=(cls,body)=>'<section class="'+cls+'">'+body+'</section>';
+ const selector=id=>'<div class="control"><label for="'+id+'">'+t('language')+'</label><select id="'+id+'">'+Object.entries(names).filter(([k])=>k!==l).map(([k,v])=>'<option value="'+k+'" lang="'+k+'"'+(k===translation?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></div>';
+ const lines=phrases.slice(4).map((r,i)=>'<div class="turn"><div class="sign">'+r.icon+'</div><div><b>'+esc(r[l])+'</b><small id="p'+(i+4)+'" lang="'+translation+'">'+esc(r[translation])+'</small></div></div>').join('');
+ const options=phrases.slice(0,4).map((r,i)=>'<button><span>0'+(i+1)+'</span>'+esc(r[l])+'</button>').join('');
+ const presets=stories.map(x=>'<li><span>'+x.glyph+'</span>'+esc(x[l])+'</li>').join('');
+ E('deck').innerHTML=[
+ slide('cover',p('pilot','small')+'<div class="columns"><div class="stack"><h1>XTalk</h1>'+p('sub','lead')+'</div>'+E('emblem').outerHTML.replace('id="emblem"','class="hero"')+'</div><div class="goal foot"><b class="small">'+t('goal')+'</b>'+p('motto')+'</div>'),
+ slide('',h('title2')+cols(p('intro2','lead')+p('step2')+selector('lang2'),'<div>'+lines+'</div>','story')+p('limit2','minor foot')),
+ slide('green',h('title3')+cols(p('intro3','lead')+p('step3'),'<div class="choices" id="picks">'+options+'</div>')+'<div class="answer">'+selector('lang3')+'<p id="answer" aria-live="polite"></p></div>'+p('stat3','minor foot')),
+ slide('sample',h('title4')+p('intro4','lead')+cols('<div class="example">'+p('example4','small')+'<p class="question">'+esc(tasks[l][0])+'</p><div class="sign">'+tasks[l][1]+'</div></div>',p('ask4','lead')+p('step4'))+p('why4','minor foot')),
+ slide('dark policy',h('title5')+cols('<div class="age">18+</div>',p('intro5','lead')+p('detail5')+p('step5'))+p('limit5','minor foot')),
+ slide('green finish',h('title6')+cols(p('intro6','lead')+p('step6'),'<ul class="examples">'+presets+'</ul>')+'<div class="end foot">'+p('close6')+'<a class="open" href="./index.html#lang='+l+'">'+t('open')+'</a></div>')
+ ].join('');
+ E('back').textContent=w.back;E('print').textContent=w.print;
+ E('langs').setAttribute('aria-label',w.nav);E('meter').setAttribute('aria-label',w.slides);
+ Array.from(E('langs').children).forEach(b=>b.setAttribute('aria-pressed',String(b.lang===l)));
+ Array.from(E('meter').children).forEach((b,i)=>b.setAttribute('aria-label',w.goto+' '+(i+1)));
+ Array.from(E('picks').children).forEach((b,i)=>b.onclick=()=>choose(i));
+ for(const el of document.querySelectorAll('select'))el.onchange=()=>translate(el.value);
+ choose(choice);show(page)
+}
+E('print').onclick=()=>window.print();
+E('back').onclick=()=>show(page-1);E('forward').onclick=()=>show(page===5?0:page+1);
+for(let i=0;i<6;i++){const b=document.createElement('button');b.onclick=()=>show(i);E('meter').append(b)}
+for(const b of E('langs').children)b.onclick=()=>render(b.lang);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.target?.tagName==='SELECT')return;
+ const to={ArrowLeft:page-1,ArrowRight:page+1,Home:0,End:5,PageUp:page-1,PageDown:page+1};
+ if(Object.hasOwn(to,e.key)){e.preventDefault();show(to[e.key])}
+});
+render(language);
+</script></body></html>
